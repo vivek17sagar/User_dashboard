@@ -1,0 +1,106 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <h1>User Dashboard</h1>
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="openUserForm()"
+      [disabled]="isFormLoading"
+    >
+      <span *ngIf="!isFormLoading">Add User</span>
+      <span *ngIf="isFormLoading" class="btn-spinner-wrap">
+        <span class="spinner spinner-sm"></span>
+        Loading
+      </span>
+    </button>
+  </header>
+
+  <div class="dashboard-grid">
+    <section class="table-section">
+      <div class="section-toolbar">
+        <div class="filter-group">
+          <input
+            type="search"
+            class="input"
+            placeholder="Search by name or email"
+            [value]="searchTerm"
+            (input)="onSearchChange($any($event.target).value)"
+          />
+          <select
+            class="input select"
+            [value]="roleFilter"
+            (change)="onRoleFilterChange($any($event.target).value)"
+          >
+            <option *ngFor="let role of roleOptions" [value]="role">{{ role }}</option>
+          </select>
+        </div>
+        <span class="user-count">{{ filteredUsers.length }} user(s)</span>
+      </div>
+
+      <div class="table-wrapper" [class.is-loading]="isTableLoading">
+        <table class="user-table" *ngIf="paginatedUsers.length; else emptyState">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of paginatedUsers" class="table-row">
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>
+                <span class="role-badge" [attr.data-role]="user.role">{{ user.role }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ng-template #emptyState>
+          <p class="empty-state">No users found.</p>
+        </ng-template>
+
+        <div class="table-overlay" *ngIf="isTableLoading">
+          <span class="spinner"></span>
+        </div>
+      </div>
+
+      <nav class="pagination" *ngIf="totalPages > 1">
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          (click)="goToPage(currentPage - 1)"
+          [disabled]="currentPage === 1 || isTableLoading"
+        >
+          Previous
+        </button>
+        <span class="page-info">
+          Page {{ currentPage }} of {{ totalPages }}
+          <span class="page-detail">({{ pageSize }} per page)</span>
+        </span>
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          (click)="goToPage(currentPage + 1)"
+          [disabled]="currentPage === totalPages || isTableLoading"
+        >
+          Next
+        </button>
+      </nav>
+    </section>
+
+    <section class="chart-section">
+      <app-role-chart
+        [distribution]="roleDistribution"
+        [updating]="isChartUpdating"
+      ></app-role-chart>
+    </section>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="showModalBackdrop" (click)="closeUserForm()"></div>
+
+<div class="modal-container" *ngIf="showModalBackdrop" role="dialog" aria-modal="true">
+  <ng-container #formOutlet></ng-container>
+</div>

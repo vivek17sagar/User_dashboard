@@ -1,0 +1,54 @@
+<div class="form-card" (click)="$event.stopPropagation()">
+  <header class="form-header">
+    <h2 id="user-form-title">Add New User</h2>
+    <button type="button" class="btn-close" (click)="cancel()">
+      &times;
+    </button>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-field">
+      <label for="name">Name</label>
+      <input
+        id="name"
+        type="text"
+        class="input"
+        formControlName="name"
+        placeholder="Enter full name"
+        autocomplete="name"
+      />
+      <p class="error" *ngIf="hasError('name', 'required')">Name is required.</p>
+      <p class="error" *ngIf="hasError('name', 'minlength')">Name must be at least 2 characters.</p>
+    </div>
+
+    <div class="form-field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        class="input"
+        formControlName="email"
+        placeholder="user@example.com"
+        autocomplete="email"
+      />
+      <p class="error" *ngIf="hasError('email', 'required')">Email is required.</p>
+      <p class="error" *ngIf="hasError('email', 'email')">Enter a valid email address.</p>
+    </div>
+
+    <div class="form-field">
+      <label for="role">Role</label>
+      <select id="role" class="input select" formControlName="role">
+        <option value="" disabled>Select a role</option>
+        <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+      </select>
+      <p class="error" *ngIf="hasError('role', 'required')">Role is required.</p>
+    </div>
+
+    <footer class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+        Add User
+      </button>
+    </footer>
+  </form>
+</div>

@@ -1,0 +1,19 @@
+<div class="chart-card">
+  <h2 class="chart-title">Role Distribution</h2>
+
+  <div class="chart-body">
+    <div class="chart-overlay" *ngIf="chartLoading || updating">
+      <span class="spinner"></span>
+    </div>
+
+    <p class="chart-error" *ngIf="chartError">{{ chartError }}</p>
+
+    <div
+      class="canvas-wrap"
+      [class.is-hidden]="chartLoading"
+      [class.is-updating]="updating && !chartLoading"
+    >
+      <canvas #chartCanvas></canvas>
+    </div>
+  </div>
+</div>

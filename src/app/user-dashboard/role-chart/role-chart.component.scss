@@ -1,0 +1,75 @@
+.chart-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(56, 56, 56, 0.08);
+  padding: 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-title {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1c4980;
+}
+
+.chart-body {
+  position: relative;
+  flex: 1;
+  min-height: 280px;
+}
+
+.chart-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.canvas-wrap {
+  position: relative;
+  height: 280px;
+  width: 100%;
+  transition: opacity 0.2s ease;
+
+  canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  &.is-hidden {
+    visibility: hidden;
+  }
+
+  &.is-updating {
+    opacity: 0.55;
+  }
+}
+
+.chart-error {
+  color: #c0392b;
+  margin: 0;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(28, 73, 128, 0.2);
+  border-top-color: #1c4980;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
